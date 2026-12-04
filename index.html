@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Name] | Personal Website</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d8dee4;
+    --accent:#1f4e79; --accent-soft:#e8f0f8; --tag:#eef1f4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
+      --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;gap:20px;align-items:center;overflow-x:auto;padding:12px 16px;max-width:1040px;margin:0 auto}
+  nav .brand{font-weight:700;color:var(--text);white-space:nowrap;margin-right:auto}
+  nav a{white-space:nowrap;font-size:15px}
+  .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
+  aside{position:sticky;top:76px;align-self:start}
+  .avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;margin-bottom:14px}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
+  aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
+  main section{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  main section:last-child{border-bottom:0}
+  h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+  h3.sec{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 16px}
+  .targets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .targets li{background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{border:1px solid var(--accent);padding:8px 16px;border-radius:6px;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--accent);color:var(--bg)}
+  .item{margin-bottom:22px} .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+  .item h4{margin:0;font-size:17px} .when{color:var(--muted);font-size:14px}
+  .item ul{margin:6px 0 0;padding-left:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+  .card h4{margin:0 0 6px;font-size:17px}
+  .card p{margin:0 0 10px;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .tags span{background:var(--tag);border-radius:4px;padding:2px 8px;font-size:12px;color:var(--muted)}
+  .card .links{margin-top:auto;font-size:14px;display:flex;gap:14px}
+  /* Highlighted placeholders: replace the text, then delete the <span class="ph"> tags */
+  .ph{background:#fff4d6;color:#5c4400;padding:0 4px;border-radius:3px;font-size:.92em}
+  .skills{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0}
+  .skills dt{font-weight:600} .skills dd{margin:0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid var(--line)}
+  @media (max-width:760px){
+    .layout{grid-template-columns:1fr;gap:24px;padding-top:24px}
+    aside{position:static;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .avatar{width:80px;height:80px;font-size:28px;margin:0}
+    aside ul{width:100%;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px} aside li{margin:0}
+    h1{font-size:28px}
+    .skills{grid-template-columns:1fr} .skills dd{margin-bottom:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="ph">[Your Name]</span></a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<div class="layout" id="top">
+  <!-- Photo + short profile -->
+  <aside>
+    <!-- PHOTO: upload a file named photo.jpg next to this index.html. If it is missing, the initials are shown. -->
+    <div class="avatar" aria-label="Profile photo">
+      <span id="initials"><span class="ph">[AB]</span></span>
+      <img src="photo.jpg" alt="Photo of [Your Name]" onload="document.getElementById('initials').style.display='none'" onerror="this.remove()">
+    </div>
+    <div>
+      <h2><span class="ph">[Your Name]</span></h2>
+      <p>BBA (Accounting &amp; Finance)<br>The University of Hong Kong, <span class="ph">[graduation year]</span></p>
+      <p>Hong Kong</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/USERNAME">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/USERNAME">LinkedIn</a></li>
+      <li><a href="#contact">Email</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section>
+      <h1>Hi, I'm <span class="ph">[First name]</span>.</h1>
+      <p class="lead">Accounting &amp; Finance student at HKU. I use R and SQL to turn financial data into clear answers about reporting quality, audit risk and market reactions.</p>
+      <ul class="targets">
+        <li class="ph">[Role you want, e.g. Audit &amp; Assurance]</li>
+        <li class="ph">[Role you want, e.g. Data Analytics]</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/USERNAME">LinkedIn</a>
+        <a class="btn" href="#contact">Email me</a>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h3 class="sec">Projects</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>Audit Committees and Financial Reporting Quality</h4>
+          <div class="tags"><span>R</span><span>tidyverse</span><span>fixest</span><span>event study</span><span>SQL</span></div>
+          <p>Group project for ACCT3112. Do the characteristics of audit committee members (independence, tenure, outside board seats, gender) relate to restatements, internal control weaknesses and earnings management, and how do markets react to restatements? We combined four WRDS databases for about 12,000 firm-years of large U.S. firms.</p>
+          <p><strong>Finding:</strong> longer average committee tenure goes with about 4% smaller absolute discretionary accruals, while independence, busy members and female share do not significantly predict restatements or internal control weaknesses. Restatement announcements earn an average three-day abnormal return of -1.33%.</p>
+          <div class="links">
+            <a href="https://USERNAME.github.io/audit-committees-reporting-quality/">Live report</a>
+            <a href="https://github.com/USERNAME/audit-committees-reporting-quality">Code on GitHub</a>
+          </div>
+        </article>
+        <!-- To add another project, copy the whole <article class="card"> ... </article> block above. -->
+      </div>
+    </section>
+
+    <!-- Experience: fill in with real experience, or delete this whole section (and its menu link) -->
+    <section id="experience">
+      <h3 class="sec">Experience</h3>
+      <div class="item">
+        <div class="item-head"><h4><span class="ph">[Company], [Job title]</span></h4><span class="when"><span class="ph">[Month Year to Month Year]</span></span></div>
+        <ul>
+          <li><span class="ph">[One bullet: what you did and the result, with a real number if you have one]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Leadership: fill in or delete -->
+    <section id="leadership">
+      <h3 class="sec">Leadership</h3>
+      <div class="item">
+        <div class="item-head"><h4><span class="ph">[Role], [Society or competition]</span></h4><span class="when"><span class="ph">[Year]</span></span></div>
+        <ul>
+          <li><span class="ph">[One bullet on what you led or achieved]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h3 class="sec">Skills</h3>
+      <dl class="skills">
+        <dt>Data &amp; coding</dt><dd>R (tidyverse, fixest, ggplot2, R Markdown), SQL (WRDS PostgreSQL queries), Git/GitHub</dd>
+        <dt>Data sources</dt><dd>WRDS: Compustat, CRSP, ISS Directors, Audit Analytics</dd>
+        <dt>Methods</dt><dd>Panel regression, logit models, event studies, discretionary accruals</dd>
+        <dt>Languages</dt><dd><span class="ph">[e.g. English, Cantonese, Mandarin]</span></dd>
+      </dl>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3 class="sec">Contact</h3>
+      <p>I'm looking for <span class="ph">[the type of role, e.g. graduate roles starting in 2028]</span>. The fastest way to reach me is by email: <a href="mailto:name@example.com"><span class="ph">name@example.com</span></a></p>
+    </section>
+  </main>
+</div>
+
+<footer>Built with GitHub Pages. Last updated <span class="ph">[month year]</span>.</footer>
+</body>
+</html>
